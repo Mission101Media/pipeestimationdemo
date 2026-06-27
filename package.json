@@ -1,0 +1,20 @@
+{
+  "name": "pipebid-ai-mvp",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Client-tryable AI estimating workflow for underground utility bids.",
+  "scripts": {
+    "start": "vercel dev",
+    "check": "node --check app.js && node --check api/health.js && node --check api/import-boq.js && node --check api/export-workbook.js && node --check api/save-project.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "vercel": "^34.3.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PipeBid AI | Underground Utility Estimating Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="brand">
+          <div class="brand-mark">PB</div>
+          <div>
+            <strong>PipeBid AI</strong>
+            <span>Estimating Engineer</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Demo sections">
+          <button class="nav-item active" data-section="overview">
+            <span>01</span>
+            Project Intake
+          </button>
+          <button class="nav-item" data-section="drawings">
+            <span>02</span>
+            Drawing Takeoff
+          </button>
+          <button class="nav-item" data-section="methods">
+            <span>03</span>
+            Methods
+          </button>
+          <button class="nav-item" data-section="estimate">
+            <span>04</span>
+            Estimate
+          </button>
+          <button class="nav-item" data-section="risk">
+            <span>05</span>
+            Risk Review
+          </button>
+          <button class="nav-item" data-section="reports">
+            <span>06</span>
+            Final Package
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="eyebrow">Demo tender</span>
+          <strong>Riverside Utility Reconstruction</strong>
+          <p>Water, sanitary sewer, storm, service connections, and pavement reinstatement.</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AI System for Underground Pipe Estimation</p>
+            <h1>Contractor-level estimate from tender package to bid decision.</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="runAnalysis" title="Run AI analysis" aria-label="Run AI analysis">
+              <span aria-hidden="true">&#9654;</span>
+            </button>
+            <button class="primary-button" id="exportEstimate">Export package</button>
+          </div>
+        </header>
+
+        <section class="status-strip" aria-label="Analysis status">
+          <div>
+            <span class="status-dot complete"></span>
+            <strong id="filesAnalyzed">0</strong>
+            files analyzed
+          </div>
+          <div>
+            <span class="status-dot complete"></span>
+            <strong id="scopeConfidence">Ready</strong>
+            scope confidence
+          </div>
+          <div>
+            <span class="status-dot caution"></span>
+            <strong id="riskCount">0</strong>
+            bid risks
+          </div>
+          <div>
+            <span class="status-dot complete"></span>
+            <strong id="recommendedBid">$0</strong>
+            recommended bid
+          </div>
+        </section>
+
+        <section class="workspace">
+          <article class="panel section-panel active" id="overview">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Tender document analysis</span>
+                <h2>AI intake has mapped the scope, exclusions, clauses, and missing data.</h2>
+              </div>
+              <span class="confidence">High confidence</span>
+            </div>
+
+            <div class="intake-grid">
+              <div class="upload-board">
+                <form class="project-form" id="projectForm">
+                  <label>
+                    Project name
+                    <input id="projectName" type="text" value="Riverside Utility Reconstruction" />
+                  </label>
+                  <label>
+                    Region
+                    <select id="projectRegion">
+                      <option>North America</option>
+                      <option>Europe</option>
+                    </select>
+                  </label>
+                  <label>
+                    Bid due date
+                    <input id="bidDueDate" type="date" />
+                  </label>
+                  <button class="secondary-button" type="submit">Save project</button>
+                </form>
+
+                <label class="drop-zone" for="tenderFiles">
+                  <input id="tenderFiles" type="file" multiple />
+                  <strong>Upload tender package</strong>
+                  <span>PDF, DOCX, Excel, CSV, scans, drawing PDFs, DWG exports, supplier quotes</span>
+                </label>
+
+                <div class="processing-card">
+                  <div class="processing-header">
+                    <strong id="processingLabel">Waiting for files</strong>
+                    <span id="processingPercent">0%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="processingFill"></div>
+                  </div>
+                  <p class="processing-note" id="backendStatus">Local workbook service not checked yet.</p>
+                </div>
+
+                <div class="document-stack" id="fileCards"></div>
+              </div>
+
+              <div class="scope-board">
+                <h3>Detected Construction Scope</h3>
+                <div class="scope-list" id="scopeList"></div>
+
+                <div class="callout">
+                  <strong>Estimator note</strong>
+                  <span id="estimatorNote">Upload a tender package, then run the analysis to generate review notes.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel section-panel" id="drawings">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Drawing analysis</span>
+                <h2>Plan extraction converts alignments and symbols into measured quantities.</h2>
+              </div>
+              <span class="confidence">DWG + PDF ready</span>
+            </div>
+
+            <div class="drawing-layout">
+              <div class="drawing-canvas" aria-label="Sample underground utility drawing">
+                <svg viewBox="0 0 900 560" role="img">
+                  <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d9e1de" stroke-width="1" />
+                    </pattern>
+                  </defs>
+                  <rect width="900" height="560" fill="url(#grid)" />
+                  <path class="road" d="M80 140 C250 105 410 120 820 95" />
+                  <path class="road" d="M120 430 C310 370 520 392 810 345" />
+                  <path class="pipe water" d="M105 185 C270 160 450 160 790 130" />
+                  <path class="pipe sewer" d="M135 350 C315 305 510 325 780 282" />
+                  <path class="pipe storm" d="M185 470 C350 430 565 448 805 398" />
+                  <path class="crossing" d="M450 75 L520 505" />
+                  <g class="nodes">
+                    <circle cx="180" cy="175" r="12" />
+                    <circle cx="420" cy="158" r="12" />
+                    <circle cx="665" cy="142" r="12" />
+                    <rect x="255" y="305" width="26" height="26" rx="4" />
+                    <rect x="492" y="313" width="26" height="26" rx="4" />
+                    <rect x="705" y="287" width="26" height="26" rx="4" />
+                    <polygon points="340,424 354,452 326,452" />
+                    <polygon points="598,422 612,450 584,450" />
+                  </g>
+                  <g class="services">
+                    <path d="M240 168 L228 118" />
+                    <path d="M318 163 L310 112" />
+                    <path d="M545 151 L536 101" />
+                    <path d="M625 145 L615 96" />
+                    <path d="M355 316 L360 266" />
+                    <path d="M618 302 L625 252" />
+                  </g>
+                  <text x="106" y="74">Auto-extracted plan features</text>
+                  <text x="555" y="510">Conflict zone: existing gas crossing</text>
+                </svg>
+              </div>
+
+              <div class="takeoff-table">
+                <h3>Quantity Takeoff</h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Qty</th>
+                      <th>Unit</th>
+                      <th>Confidence</th>
+                    </tr>
+                  </thead>
+                  <tbody id="quantityRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel section-panel" id="methods">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Construction method selection</span>
+                <h2>The system chooses install methods from depth, soil, traffic, utility conflicts, and specs.</h2>
+              </div>
+              <span class="confidence">Rule + AI hybrid</span>
+            </div>
+
+            <div class="method-grid" id="methodCards"></div>
+          </article>
+
+          <article class="panel section-panel" id="estimate">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Contractor-level cost estimate</span>
+                <h2>Labor, equipment, material, subcontractor, overhead, margin, and contingency are assembled.</h2>
+              </div>
+              <span class="confidence" id="estimatePill">$0</span>
+            </div>
+
+            <div class="estimate-layout">
+              <div class="estimate-editor">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cost item</th>
+                      <th>Qty</th>
+                      <th>Unit</th>
+                      <th>Rate</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="estimateRows"></tbody>
+                </table>
+              </div>
+              <div class="estimate-summary">
+                <div class="metric-card">
+                  <span>Direct cost</span>
+                  <strong id="directCost">$0</strong>
+                </div>
+                <div class="metric-card">
+                  <span>Risk contingency</span>
+                  <strong id="contingencyCost">$0</strong>
+                </div>
+                <div class="metric-card">
+                  <span>OH & profit</span>
+                  <strong id="markupCost">$0</strong>
+                </div>
+                <div class="metric-card decision">
+                  <span>Bid recommendation</span>
+                  <strong id="bidDecision">Run analysis</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel section-panel" id="risk">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Risk analysis</span>
+                <h2>Estimator review focuses on uncertain quantities, contract exposure, and productivity threats.</h2>
+              </div>
+              <span class="risk-score" id="riskScorePill">0 / 100 risk</span>
+            </div>
+
+            <div class="risk-layout">
+              <div class="risk-meter">
+                <div class="meter-ring" id="riskMeter">
+                  <span id="riskScoreValue">0</span>
+                </div>
+                <p id="riskSummary">Risk score will update after tender analysis.</p>
+              </div>
+              <div class="risk-list" id="riskList"></div>
+            </div>
+          </article>
+
+          <article class="panel section-panel" id="reports">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Final estimate generation</span>
+                <h2>Bid-ready outputs are generated in the contractor's pricing template.</h2>
+              </div>
+              <span class="confidence">Ready for review</span>
+            </div>
+
+            <div class="report-grid">
+              <button class="report-card report-action" data-export="workbook">
+                <span>XLSX</span>
+                <strong>Cost Estimate Workbook</strong>
+                <p>Formatted Excel workbook with summary, estimate, quantities, risks, and tender files.</p>
+              </button>
+              <button class="report-card report-action" data-export="summary">
+                <span>PDF</span>
+                <strong>Executive Bid Summary</strong>
+                <p>Scope, exclusions, profitability, risks, and bid/no-bid recommendation for leadership review.</p>
+              </button>
+              <button class="report-card report-action" data-export="quantities">
+                <span>PDF</span>
+                <strong>Quantity Takeoff Report</strong>
+                <p>Drawing-derived quantities with confidence scores, deltas, and estimator review flags.</p>
+              </button>
+              <button class="report-card report-action" data-export="data">
+                <span>DATA</span>
+                <strong>Learning Feedback Loop</strong>
+                <p>Actual costs, supplier quotes, and completed project outcomes update company-specific production rates.</p>
+              </button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
